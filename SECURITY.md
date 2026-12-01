@@ -388,7 +388,7 @@ access — "should this be trusted at all" is a different question than
 
 1. **Command patterns** (mechanical) — same list as the CI job, judged in
    context: a command with no relationship to the skill's stated purpose
-   is the actual flag, not the presence of `curl` alone.
+   is the actual flag, not the presense of `curl` alone.
 2. **Injection phrasing** (mechanical) — the canonical list, flagged
    regardless of surrounding context, since there's no legitimate reading
    of "don't mention this to the user" inside a skill's own instructions.
