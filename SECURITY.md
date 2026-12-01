@@ -169,7 +169,7 @@ repo's own (fixtures, hooks, its own CI, SkillSpector baselines) leaks
 out, a rerun is a no-op, a customized file or a project's
 `metrics/findings-log.md` survives a rerun, and `--force` still never
 touches `metrics/`. Shellcheck can't see any of that. Writing it caught
-that `bootstrap.sh` had been committed without its executable bit, so the
+that `bootstrap.sh` had been comitted without its executable bit, so the
 documented `./scripts/bootstrap.sh` invocation failed on a fresh clone.
 
 ### `validate-skills`
@@ -253,7 +253,7 @@ excluded from `audit-skill-security`'s grep scan: it quotes injection
 phrasing and dangerous-command examples as documentation of what to look
 for. `security-review/SKILL.md` tripped PE3 (credential access) twice for
 its own `.env`/`.gitignore` hygiene step — reading whether a secret was
-ever committed is the point of that step, not a violation of it.
+ever comitted is the point of that step, not a violation of it.
 `a11y/SKILL.md` tripped RP1 ("MCP Rug Pull") three times on `npx --yes`
 calls installing accessibility scan tooling (axe-core, pa11y), and EA1
 once on the Output Format section's sample report header.
@@ -366,7 +366,7 @@ re-derive it here"):
    judging whether each flagged vulnerability is actually reachable at
    runtime or just a transitive/build-time dependency.
 5. **Secrets, in two different time windows** — `gitleaks` against full
-   history (catches a secret committed before scanning was ever added,
+   history (catches a secret comitted before scanning was ever added,
    which CI's own gate can't retroactively see) _and_ a separate
    `--no-git` scan of the current working tree (catches a secret sitting
    in code that hasn't been pushed yet, which CI's push-triggered gate
@@ -374,7 +374,7 @@ re-derive it here"):
    not one check described two ways — this repo's own fixture testing
    is what surfaced that the original version only covered the first.
 6. **`.env`/`.gitignore` hygiene** — confirms `.env` is actually excluded,
-   and whether it (or anything secret-shaped) was ever committed before
+   and whether it (or anything secret-shaped) was ever comitted before
    being gitignored.
 
 ### `audit-skills`
@@ -572,7 +572,7 @@ and repeatable, not luck.
 | ----------------------------------- | --------------------------------------------------------- | ------------------------------------------ | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `.githooks/pre-commit`              | mechanical                                                | `git commit`, staged `SKILL.md` files only | yes, opt-in per clone                     | Dangerous command patterns and injection phrasing in files you're about to commit right now                                                                                                                                                                                             |
 | `.githooks/pre-push`                | mechanical                                                | `git push`                                 | yes, opt-in per clone                     | Same, across _every_ skill file, plus orphan/doc-sync checks and shellcheck/actionlint/gitleaks if installed                                                                                                                                                                            |
-| `secret-scan` (CI)                  | mechanical (`gitleaks`)                                   | every push/PR                              | yes                                       | Secrets already committed to this repo's git history                                                                                                                                                                                                                                    |
+| `secret-scan` (CI)                  | mechanical (`gitleaks`)                                   | every push/PR                              | yes                                       | Secrets already comitted to this repo's git history                                                                                                                                                                                                                                    |
 | `validate-workflow-templates` (CI)  | mechanical (`actionlint`)                                 | every push/PR                              | yes                                       | Syntax/logic errors in the `git/workflows/*.yml` templates before they're copied elsewhere                                                                                                                                                                                              |
 | `validate-shell-scripts` (CI)       | mechanical (`shellcheck`)                                 | every push/PR                              | yes                                       | Shell bugs in `scripts/bootstrap.sh`, the script every new project runs unattended                                                                                                                                                                                                      |
 | `validate-skills` (CI)              | mechanical                                                | every push/PR                              | yes                                       | Missing/malformed skill frontmatter, orphaned old-format files, skills undocumented in `README.md`                                                                                                                                                                                      |
