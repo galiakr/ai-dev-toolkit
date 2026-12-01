@@ -86,7 +86,7 @@ The second is an LLM-as-judge second opinion on PRs, non-blocking by default, th
 
 `dependabot.yml` opens weekly PRs for outdated npm packages and GitHub Actions versions.
 
-`pull_request_template.md` is what GitHub pre-fills into the PR description box: what the change does, how it was tested, and a short checklist (tests, docs, no committed secrets, linked issue). Copy it to `.github/pull_request_template.md` in the destination project and GitHub picks it up automatically.
+`pull_request_template.md` is what GitHub pre-fills into the PR description box: what the change does, how it was tested, and a short checklist (tests, docs, no comitted secrets, linked issue). Copy it to `.github/pull_request_template.md` in the destination project and GitHub picks it up automatically.
 
 `ISSUE_TEMPLATE/` holds the forms GitHub shows when someone clicks "New issue": `bug_report.md` (what happened, steps to reproduce, environment, logs) and `feature_request.md` (problem, proposed solution, alternatives considered). Copy the whole folder to `.github/ISSUE_TEMPLATE/` and GitHub wires it in. No config needed.
 
