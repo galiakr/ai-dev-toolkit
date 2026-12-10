@@ -73,7 +73,7 @@ Each one lives in its own folder, copy the whole thing into `.claude/skills/<nam
 
 ### `fixtures/`
 
-Everything above proves itself by being used on a real project, eventually, maybe. `fixtures/` doesn't wait for that. Dliberately broken (and deliberately fine-looking) examples that verify a claim is true right now, on demand, each with its own `README.md`, `expected-findings.md`, and `results-log.md`. Full detail, including how to run each one, is in `fixtures/README.md` and each fixture's own folder, not repeated here.
+Everything above proves itself by being used on a real project, eventually, maybe. `fixtures/` doesn't wait for that. Deliberately broken (and deliberately fine-looking) examples that verify a claim is true right now, on demand, each with its own `README.md`, `expected-findings.md`, and `results-log.md`. Full detail, including how to run each one, is in `fixtures/README.md` and each fixture's own folder, not repeated here.
 
 ### `git/`
 
@@ -171,7 +171,7 @@ Everything else here follows from that, at a smaller scale:
 
 **Accessibility isn't an afterthought.** AI-generated UI tends to skip ARIA labels, landmark regions, focus management. The `a11y` skill runs an automated audit and surfaces exactly these gaps.
 
-**Test quality matters more than test quantity.** AI writes tests that pass without proving anything.Tautologies, wrong expected values, assertions that can't fail. `review-tests` catches that.
+**Test quality matters more than test quantity.** AI writes tests that pass without proving anything. Tautologies, wrong expected values, assertions that can't fail. `review-tests` catches that.
 
 **Standards you don't understand are still worth writing down.** If something's in this toolkit and you're not sure why, that's a prompt to go find out. The goal is understanding your own standards, not just following them.
 
